@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1000 230" width="1000" height="230" role="img"
+     aria-label="Iraban Mahato - Telegram music bots, audio engines, apps and websites">
+  <title>Iraban Mahato</title>
+
+  <style>
+    /* Engine ke banner wali hi family - wahi rang, wahi taur tareeka.
+       Par shakal alag hai: wahan signal chain thi, yahan spectrum hai.
+       Dono ek saath dekhne par ek hi haath ka kaam lagna chahiye,
+       nakal nahi. */
+
+    .bg     { fill: #0b0f14; }
+    .grid   { stroke: #141d26; stroke-width: 1; }
+
+    .studio { font: 600 11px ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+              fill: #6e7b8b; letter-spacing: 3.4px; }
+    .name   { font: 700 44px ui-sans-serif, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+              fill: #9bf6a4; letter-spacing: 2px; }
+    .tag    { font: 400 15px ui-sans-serif, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+              fill: #8b949e; letter-spacing: .3px; }
+    .dot    { fill: #ffe680; }
+    .home   { font: 400 11px ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+              fill: #4e5a68; letter-spacing: 1px; }
+    .cap    { font: 600 9.5px ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+              fill: #4e5a68; letter-spacing: 2px; }
+
+    /* Poore banner ke border par ghoomti LIGHT YELLOW line.
+       pathLength="1000" se lambai 1000 maan li jaati hai, chahe asli naap
+       kuch bhi ho - isse dash ka hisaab theek baithta hai aur chakkar
+       poora hone par jhatka nahi aata. */
+    .edge    { fill: none; stroke: #1c2630; stroke-width: 2; }
+    .edge-run{ fill: none; stroke: #ffe680; stroke-width: 2.2; stroke-linecap: round;
+               stroke-dasharray: 70 930; filter: url(#glowY);
+               animation: run 7s linear infinite; }
+
+    /* Naam ke neeche LIGHT GREEN line, baayein se daayein daudti hui */
+    .rule    { fill: none; stroke: #1c2630; stroke-width: 2; }
+    /* Yahan glowG nahi chalega. Seedhi line ka bounding box bilkul chapta
+       hota hai - oonchai shunya - aur objectBoundingBox wala filter us par
+       lagte hi poori line gayab ho jaati hai. Isliye glowLine alag banaya
+       hai, jo apni jagah khud batata hai. */
+    .rule-run{ fill: none; stroke: #9bf6a4; stroke-width: 2.4; stroke-linecap: round;
+               stroke-dasharray: 260 740; filter: url(#glowLine);
+               animation: run 3.4s linear infinite; }
+
+    @keyframes run { to { stroke-dashoffset: -1000; } }
+
+    /* Spectrum. Har patti apni baari par uthti hai.
+       Poora group scale(1,-1) se palta hua hai, isliye height badhne par
+       patti UPAR jaati hai - sirf height badalti hai, y nahi. Ek hi cheez
+       badalna hamesha zyada bharosemand chalta hai. */
+    .b      { fill: url(#barG); }
+    .b1 { animation: eq1 2.6s ease-in-out infinite; }
+    .b2 { animation: eq2 2.6s ease-in-out infinite; }
+    .b3 { animation: eq3 2.6s ease-in-out infinite; }
+    .b4 { animation: eq4 2.6s ease-in-out infinite; }
+    .b5 { animation: eq5 2.6s ease-in-out infinite; }
+    @keyframes eq1 { 0%,100% { height: 7px }  50% { height: 34px } }
+    @keyframes eq2 { 0%,100% { height: 9px }  50% { height: 58px } }
+    @keyframes eq3 { 0%,100% { height: 7px }  50% { height: 82px } }
+    @keyframes eq4 { 0%,100% { height: 11px } 50% { height: 104px } }
+    @keyframes eq5 { 0%,100% { height: 8px }  50% { height: 70px } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .edge-run, .rule-run, .b1, .b2, .b3, .b4, .b5 { animation: none; }
+    }
+  </style>
+
+  <defs>
+    <filter id="glowG" x="-55%" y="-55%" width="210%" height="210%">
+      <feGaussianBlur stdDeviation="2.6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowY" x="-55%" y="-55%" width="210%" height="210%">
+      <feGaussianBlur stdDeviation="2.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowLine" filterUnits="userSpaceOnUse"
+            x="36" y="110" width="460" height="36">
+      <feGaussianBlur stdDeviation="2.6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <!-- Patti ka rang: neeche hara, upar halka peela. Isliye jo patti
+         jitni oonchi uthti hai, uska sira utna hi peela dikhta hai -
+         alag se "peak" ka tamjhat nahi chahiye. -->
+    <linearGradient id="barG" x1="0" y1="0" x2="0" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0"   stop-color="#2f6b43"/>
+      <stop offset=".45" stop-color="#9bf6a4"/>
+      <stop offset="1"   stop-color="#ffe680"/>
+    </linearGradient>
+
+    <linearGradient id="fade" x1="0" y1="0" x2="1000" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0"   stop-color="#0b0f14"/>
+      <stop offset=".55" stop-color="#0c1118"/>
+      <stop offset="1"   stop-color="#0b1016"/>
+    </linearGradient>
+  </defs>
+
+  <rect class="bg" width="1000" height="230" rx="14"/>
+  <rect width="1000" height="230" rx="14" fill="url(#fade)"/>
+
+  <!-- halki si jaali, taaki khaali jagah sapaat na lage -->
+  <g class="grid" opacity=".85">
+    <line x1="0" y1="56"  x2="1000" y2="56"/>
+    <line x1="0" y1="114" x2="1000" y2="114"/>
+    <line x1="0" y1="172" x2="1000" y2="172"/>
+  </g>
+
+  <!-- ===== baayein taraf: naam ===== -->
+  <text class="studio" x="56" y="54">BENGAL CODING STUDIO</text>
+  <text class="name"   x="54" y="110">IRABAN MAHATO</text>
+
+  <path class="rule"     d="M56 128 H 476" pathLength="1000"/>
+  <path class="rule-run" d="M56 128 H 476" pathLength="1000"/>
+
+  <text class="tag" x="56" y="158">
+    Telegram music bots<tspan class="dot" dx="7">·</tspan><tspan dx="7">audio engines</tspan><tspan class="dot" dx="7">·</tspan><tspan dx="7">apps &amp; websites</tspan>
+  </text>
+
+  <text class="home" x="56" y="188">github.com/IrabanMahato<tspan class="dot" dx="10">·</tspan><tspan dx="10">bengal-coding-studio.netlify.app</tspan></text>
+
+  <!-- ===== daayein taraf: spectrum ===== -->
+  <text class="cap" x="636" y="54">SPECTRUM</text>
+  <line x1="636" y1="190" x2="944" y2="190" stroke="#1c2630" stroke-width="1.5"/>
+
+  <g transform="translate(0,190) scale(1,-1)">
+    <rect class="b b1" x="636" y="0" width="7" height="7"  rx="2" style="animation-delay:-2.41s"/>
+    <rect class="b b3" x="649" y="0" width="7" height="7"  rx="2" style="animation-delay:-0.18s"/>
+    <rect class="b b2" x="662" y="0" width="7" height="9"  rx="2" style="animation-delay:-1.63s"/>
+    <rect class="b b4" x="675" y="0" width="7" height="11" rx="2" style="animation-delay:-0.94s"/>
+    <rect class="b b5" x="688" y="0" width="7" height="8"  rx="2" style="animation-delay:-2.07s"/>
+    <rect class="b b3" x="701" y="0" width="7" height="7"  rx="2" style="animation-delay:-1.22s"/>
+    <rect class="b b1" x="714" y="0" width="7" height="7"  rx="2" style="animation-delay:-0.46s"/>
+    <rect class="b b4" x="727" y="0" width="7" height="11" rx="2" style="animation-delay:-1.88s"/>
+    <rect class="b b2" x="740" y="0" width="7" height="9"  rx="2" style="animation-delay:-0.71s"/>
+    <rect class="b b5" x="753" y="0" width="7" height="8"  rx="2" style="animation-delay:-2.29s"/>
+    <rect class="b b3" x="766" y="0" width="7" height="7"  rx="2" style="animation-delay:-1.05s"/>
+    <rect class="b b4" x="779" y="0" width="7" height="11" rx="2" style="animation-delay:-0.33s"/>
+    <rect class="b b1" x="792" y="0" width="7" height="7"  rx="2" style="animation-delay:-1.77s"/>
+    <rect class="b b2" x="805" y="0" width="7" height="9"  rx="2" style="animation-delay:-2.52s"/>
+    <rect class="b b5" x="818" y="0" width="7" height="8"  rx="2" style="animation-delay:-0.59s"/>
+    <rect class="b b3" x="831" y="0" width="7" height="7"  rx="2" style="animation-delay:-1.41s"/>
+    <rect class="b b4" x="844" y="0" width="7" height="11" rx="2" style="animation-delay:-2.18s"/>
+    <rect class="b b2" x="857" y="0" width="7" height="9"  rx="2" style="animation-delay:-0.86s"/>
+    <rect class="b b1" x="870" y="0" width="7" height="7"  rx="2" style="animation-delay:-1.55s"/>
+    <rect class="b b5" x="883" y="0" width="7" height="8"  rx="2" style="animation-delay:-0.25s"/>
+    <rect class="b b3" x="896" y="0" width="7" height="7"  rx="2" style="animation-delay:-2.33s"/>
+    <rect class="b b2" x="909" y="0" width="7" height="9"  rx="2" style="animation-delay:-1.12s"/>
+    <rect class="b b4" x="922" y="0" width="7" height="11" rx="2" style="animation-delay:-0.52s"/>
+    <rect class="b b1" x="935" y="0" width="7" height="7"  rx="2" style="animation-delay:-1.96s"/>
+  </g>
+
+  <!-- ===== border ===== -->
+  <rect class="edge"     x="1.6" y="1.6" width="996.8" height="226.8" rx="13" pathLength="1000"/>
+  <rect class="edge-run" x="1.6" y="1.6" width="996.8" height="226.8" rx="13" pathLength="1000"/>
+</svg>
