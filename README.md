@@ -58,12 +58,20 @@ the result rather than one that checks a filter ran.
 ![language](https://img.shields.io/github/languages/top/IrabanMahato/beautiful-audio-engine?style=flat-square&labelColor=0D1117&color=161B22)
 ![license](https://img.shields.io/github/license/IrabanMahato/beautiful-audio-engine?style=flat-square&labelColor=0D1117&color=161B22)
 
-#### [UniversalMusic](https://github.com/IrabanMahato/UniversalMusic)
+#### UniversalMusic &nbsp;·&nbsp; *private for now*
 
-The Telegram music bot the engine was built for.
+The Telegram music bot the engine was built for. Python, Pyrogram and PyTgCalls,
+with the engine sitting between the download and the voice chat.
 
-![stars](https://img.shields.io/github/stars/IrabanMahato/UniversalMusic?style=flat-square&labelColor=0D1117&color=161B22&logo=github&logoColor=FFE680)
-![language](https://img.shields.io/github/languages/top/IrabanMahato/UniversalMusic?style=flat-square&labelColor=0D1117&color=161B22)
+<!-- Repo is private, so there is no link and no badges here: a link would be a
+     404 for everyone but me, and the shields would read "repo not found".
+     When it goes public, put these three lines back:
+
+     #### [UniversalMusic](https://github.com/IrabanMahato/UniversalMusic)
+     ![stars](https://img.shields.io/github/stars/IrabanMahato/UniversalMusic?style=flat-square&labelColor=0D1117&color=161B22&logo=github&logoColor=FFE680)
+     ![language](https://img.shields.io/github/languages/top/IrabanMahato/UniversalMusic?style=flat-square&labelColor=0D1117&color=161B22)
+-->
+
 
 ---
 
